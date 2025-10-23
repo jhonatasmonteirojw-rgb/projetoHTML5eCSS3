@@ -1,0 +1,283 @@
+/* ======================================================
+   VARIÁVEIS GERAIS
+====================================================== */
+:root {
+  --cor-primaria: #2a7ae2;
+  --cor-secundaria: #ff6f61;
+  --cor-terciaria: #2ecc71;
+  --cor-acento: #f1c40f;
+  --cor-clara: #f9f9f9;
+  --cor-media: #e0e0e0;
+  --cor-escura: #333333;
+  --cor-destaque: #005bb5;
+
+  --fonte-principal: 'Inter', Arial, sans-serif;
+
+  --fs-1: 2.5rem;
+  --fs-2: 2rem;
+  --fs-3: 1.5rem;
+  --fs-4: 1.25rem;
+  --fs-5: 1rem;
+
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --transition: all 0.3s ease;
+}
+
+/* ======================================================
+   RESET & BASE
+====================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--fonte-principal);
+  background: var(--cor-clara);
+  color: var(--cor-escura);
+  line-height: 1.6;
+}
+img { max-width: 100%; border-radius: var(--radius-s); }
+
+/* ======================================================
+   GRID SYSTEM (12 colunas)
+====================================================== */
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-m);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-s);
+}
+[class^="col-"] { grid-column: span 12; }
+
+.col-3 { grid-column: span 3; }
+.col-4 { grid-column: span 4; }
+.col-6 { grid-column: span 6; }
+.col-8 { grid-column: span 8; }
+.col-12 { grid-column: span 12; }
+
+.col-offset-2 { grid-column-start: 3; }
+
+/* ======================================================
+   CABEÇALHO E NAVEGAÇÃO
+====================================================== */
+header {
+  background: var(--cor-primaria);
+  color: white;
+  padding: var(--space-m) 0;
+}
+header h1 { font-size: var(--fs-1); }
+
+nav {
+  background: var(--cor-destaque);
+  position: relative;
+}
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  flex-wrap: wrap;
+}
+nav ul li { position: relative; }
+nav a {
+  display: block;
+  padding: var(--space-s) var(--space-m);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+nav a:hover { background: var(--cor-secundaria); }
+
+/* Dropdown */
+nav ul li ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--cor-destaque);
+  display: none;
+  flex-direction: column;
+  min-width: 200px;
+  border-radius: var(--radius-s);
+}
+nav ul li:hover ul { display: flex; }
+nav ul li ul li a { padding: var(--space-s); }
+
+/* Menu hambúrguer (mobile) */
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+  font-size: 1.8rem;
+  color: white;
+  position: absolute;
+  top: 15px;
+  right: 20px;
+}
+.menu-toggle.active { color: var(--cor-acento); }
+
+nav ul.active {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--cor-destaque);
+}
+
+/* ======================================================
+   BOTÕES
+====================================================== */
+button, .btn {
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-s);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: bold;
+}
+.btn-primary {
+  background: var(--cor-primaria);
+  color: white;
+}
+.btn-primary:hover { background: var(--cor-destaque); }
+.btn-primary:focus { outline: 2px solid var(--cor-acento); }
+.btn-primary:active { background: var(--cor-secundaria); }
+.btn-primary:disabled {
+  background: var(--cor-media);
+  cursor: not-allowed;
+}
+
+/* ======================================================
+   CARDS RESPONSIVOS
+====================================================== */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-l);
+}
+.card {
+  background: white;
+  padding: var(--space-m);
+  border-radius: var(--radius-m);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  transition: var(--transition);
+  flex: 1 1 280px;
+  max-width: 320px;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.card h2 { color: var(--cor-secundaria); margin-bottom: var(--space-s); }
+.card .tags { margin-top: var(--space-s); }
+
+/* ======================================================
+   BADGES E TAGS
+====================================================== */
+.badge, .tag {
+  display: inline-block;
+  background: var(--cor-terciaria);
+  color: white;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  margin-right: 0.25rem;
+}
+.badge-warning { background: var(--cor-acento); color: black; }
+.badge-info { background: var(--cor-primaria); }
+
+/* ======================================================
+   FORMULÁRIOS ESTILIZADOS
+====================================================== */
+form {
+  background: white;
+  padding: var(--space-l);
+  border-radius: var(--radius-m);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+input, select, textarea {
+  width: 100%;
+  padding: var(--space-s);
+  margin-top: var(--space-xs);
+  border: 1px solid var(--cor-media);
+  border-radius: var(--radius-s);
+  transition: var(--transition);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--cor-primaria);
+  outline: none;
+}
+input:invalid { border-color: var(--cor-secundaria); }
+
+/* ======================================================
+   FEEDBACK COMPONENTS (alerts, toasts, modals)
+====================================================== */
+.alert {
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-s);
+  margin-bottom: var(--space-s);
+  color: white;
+}
+.alert-success { background: var(--cor-terciaria); }
+.alert-error { background: var(--cor-secundaria); }
+.alert-info { background: var(--cor-primaria); }
+
+.toast {
+  position: fixed;
+  bottom: var(--space-l);
+  right: var(--space-l);
+  background: var(--cor-destaque);
+  color: white;
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-s);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: var(--transition);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: white;
+  padding: var(--space-l);
+  border-radius: var(--radius-m);
+  max-width: 500px;
+  width: 90%;
+}
+.modal.show { display: flex; }
+
+/* ======================================================
+   RESPONSIVIDADE
+====================================================== */
+@media (max-width: 1200px) {
+  .col-3, .col-4, .col-6 { grid-column: span 6; }
+}
+@media (max-width: 992px) {
+  .col-8, .col-9, .col-10, .col-12 { grid-column: span 12; }
+}
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  nav ul { display: none; }
+  nav ul.active { display: flex; }
+}
+@media (max-width: 480px) {
+  header h1 { font-size: var(--fs-2); }
+  .card { padding: var(--space-s); }
+}

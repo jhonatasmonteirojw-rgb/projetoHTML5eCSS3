@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projetos Sociais Automobilísticos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <h1>Projetos Sociais</h1>
+      <div><button class="btn btn-primary" onclick="showToast('Obrigado por apoiar!')">Apoie</button></div>
+    </div>
+  </header>
+
+  <nav aria-label="Menu">
+    <div class="nav-inner container" style="display:flex;align-items:center;justify-content:space-between">
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <ul id="main-nav">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="#">Projetos ▾</a>
+          <ul>
+            <li><a href="#">Educação</a></li>
+            <li><a href="#">Inclusão</a></li>
+          </ul>
+        </li>
+        <li><a href="cadastro.html">Cadastro</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="col-12">
+      <h2 class="section-title">Iniciativas em destaque</h2>
+    </div>
+
+    <section class="col-12 cards">
+      <article class="card">
+        <h2>Instituto Stock Car</h2>
+        <img src="imagens/instituto-stockcar.jpg" alt="Instituto Stock Car">
+        <p>Inclusão social de crianças e adolescentes com câncer por meio de atividades automobilísticas.</p>
+        <div class="tags"><span class="badge">Saúde</span><span class="badge info">Parceiro</span></div>
+        <div style="display:flex;gap:.5rem;margin-top:var(--sp-s)">
+          <button class="btn btn-primary" onclick="showModal({title:'Instituto Stock Car', content:'Mais informações sobre o programa.'})">Saiba Mais</button>
+          <button class="btn btn-outline" onclick="showToast('Doação registrada')">Doar</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Projeto Grael</h2>
+        <p>Esporte e educação náutica para jovens em vulnerabilidade.</p>
+        <div class="tags"><span class="badge">Educação</span></div>
+        <div style="display:flex;gap:.5rem;margin-top:var(--sp-s)">
+          <button class="btn btn-primary" onclick="showToast('Registro de interesse enviado')">Participar</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Manutenção Veículos Eletrificados - Nissan</h2>
+        <p>Treinamento técnico para manutenção de veículos elétricos e híbridos.</p>
+        <div class="tags"><span class="badge">Treinamento</span><span class="badge new">Vagas</span></div>
+        <div style="display:flex;gap:.5rem;margin-top:var(--sp-s)">
+          <button class="btn btn-primary" onclick="showModal({title:'Nissan', content:'Cursos e inscrições.'})">Inscrever</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Tênis e Automobilismo</h2>
+        <p>Combinação de esporte e vivência em automobilismo para inclusão.</p>
+        <div class="tags"><span class="badge">Inclusão</span></div>
+        <div style="display:flex;gap:.5rem;margin-top:var(--sp-s)">
+          <button class="btn btn-primary" onclick="showToast('Contato enviado')">Contato</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="text-center">
+    <div class="container"><div class="col-12"><p>© 2025 Automóveis e Projetos Sociais</p></div></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

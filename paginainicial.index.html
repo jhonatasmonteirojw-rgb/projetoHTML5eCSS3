@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modelos de Carros Esportivos 2025</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <h1>Automóveis 2025</h1>
+      <div style="display:flex;gap:1rem;align-items:center">
+        <button class="btn btn-primary" onclick="showToast('Bem-vindo!')">Entrar</button>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Menu principal">
+    <div class="nav-inner container" style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:1rem">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰</button>
+      </div>
+
+      <ul id="main-nav">
+        <li><a href="index.html">Início</a></li>
+        <li>
+          <a href="#" aria-haspopup="true" aria-expanded="false">Modelos ▾</a>
+          <ul>
+            <li><a href="#">Esportivos</a></li>
+            <li><a href="#">SUVs</a></li>
+            <li><a href="#">Elétricos</a></li>
+          </ul>
+        </li>
+        <li><a href="projetos-sociais.html">Projetos Sociais</a></li>
+        <li><a href="cadastro.html">Cadastro</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" role="main">
+    <div class="col-12">
+      <h2 class="section-title">Modelos em destaque</h2>
+    </div>
+
+    <section class="col-12 cards" aria-label="cards de modelos">
+      <article class="card">
+        <h2>Bugatti Tourbillon</h2>
+        <img src="imagens/bugatti-tourbillon.jpg" alt="Bugatti Tourbillon">
+        <p>Hiper carro V16 híbrido de 1775 cv — mistura de potência e luxo.</p>
+        <div class="tags">
+          <span class="badge">Híbrido</span>
+          <span class="badge new">Novo</span>
+        </div>
+        <div style="display:flex;gap:.5rem;margin-top:var(--sp-s)">
+          <button class="btn btn-primary" onclick="showModal({title:'Bugatti Tourbillon', content:'Mais detalhes do veículo em breve.'})">Ver</button>
+          <button class="btn btn-outline" onclick="showToast('Adicionado aos favoritos')">Favoritar</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Ferrari 12Cilindri</h2>
+        <img src="imagens/ferrari-12cilindri.jpg" alt="Ferrari 12Cilindri">
+        <p>Motor V12 aspirado — experiência sonora e performance.</p>
+        <div class="tags"><span class="badge info">Clássico</span></div>
+        <div style="display:flex;gap:.5rem;margin-top:var(--sp-s)">
+          <button class="btn btn-primary" onclick="showToast('Página de detalhes em construção')">Ver</button>
+          <button class="btn btn-outline" disabled>Compare</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Porsche 911 Turbo S</h2>
+        <img src="imagens/porsche-911.jpg" alt="Porsche 911 Turbo S">
+        <p>Mais de 650 cv — equilíbrio entre agressividade e tecnologia.</p>
+        <div class="tags"><span class="badge">Turbo</span></div>
+        <div style="display:flex;gap:.5rem;margin-top:var(--sp-s)">
+          <button class="btn btn-primary" onclick="showModal({title:'Porsche 911', content:'Ficha técnica e opções.'})">Ver</button>
+          <button class="btn btn-outline" onclick="showToast('Solicitação enviada')">Contato</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>McLaren Artura</h2>
+        <img src="imagens/mclaren-artura.jpg" alt="McLaren Artura">
+        <p>Híbrido leve, foco em manuseio e velocidade máxima.</p>
+        <div class="tags"><span class="badge">Híbrido</span></div>
+        <div style="display:flex;gap:.5rem;margin-top:var(--sp-s)">
+          <button class="btn btn-primary" onclick="showToast('Direcionando para concessionária')">Agendar</button>
+          <button class="btn btn-outline" onclick="showModal({title:'McLaren Artura', content:'Test drive disponível em breve.'})">Detalhes</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="text-center">
+    <div class="container">
+      <div class="col-12">
+        <p>© 2025 Automóveis. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
